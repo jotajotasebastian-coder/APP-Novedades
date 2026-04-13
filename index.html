@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema de supervisión y registro de novedades de turno para planta de tratamiento de crudo PTC-CD">
+  <title>Supervisión O&G — Novedades de Turno</title>
+  
+  <!-- Configuración PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a0e17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛽</text></svg>">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       HEADER / NAVBAR
+       ══════════════════════════════════════ -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo" onclick="navigateTo('dashboard')">
+        <div class="logo-icon">⛽</div>
+        <span>PTC-CD Novedades</span>
+      </div>
+
+      <button class="menu-toggle" aria-label="Menú">☰</button>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-screen="dashboard">🏠 Inicio</button>
+        <button class="nav-btn" data-screen="nuevo-turno">📋 Turno</button>
+        <button class="nav-btn" data-screen="cargar-novedad">
+          📝 Novedad
+          <span class="badge" id="badge-pendientes" style="display:none">0</span>
+        </button>
+        <button class="nav-btn" data-screen="estado-bombas">🔧 Bombas</button>
+        <button class="nav-btn" data-screen="cerrar-turno">✅ Cerrar</button>
+        <button class="nav-btn" data-screen="historial">📊 Historial</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       MAIN CONTENT
+       ══════════════════════════════════════ -->
+  <main class="main">
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="screen active">
+      <div id="dashboard-content"></div>
+    </section>
+
+    <!-- Nuevo Turno -->
+    <section id="nuevo-turno" class="screen">
+      <div id="nuevo-turno-content"></div>
+    </section>
+
+    <!-- Cargar Novedad -->
+    <section id="cargar-novedad" class="screen">
+      <div id="cargar-novedad-content"></div>
+    </section>
+
+    <!-- Estado de Bombas -->
+    <section id="estado-bombas" class="screen">
+      <div id="estado-bombas-content"></div>
+    </section>
+
+    <!-- Cerrar Turno -->
+    <section id="cerrar-turno" class="screen">
+      <div id="cerrar-turno-content"></div>
+    </section>
+
+    <!-- Historial -->
+    <section id="historial" class="screen">
+      <div id="historial-content"></div>
+    </section>
+
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Modal Overlay -->
+  <div id="modal-overlay" class="modal-overlay hidden"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Service Worker Registration para PWA -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then(registration => {
+          console.log('ServiceWorker registrado con éxito:', registration.scope);
+        }).catch(err => {
+          console.log('Fallo el registro del ServiceWorker:', err);
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>
